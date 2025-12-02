@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constructor AI - Chat</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <script src="/config.js"></script>
+</head>
+<body>
+    <div class="mobile-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M3 12h18M3 6h18M3 18h18" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <h1>Constructor AI</h1>
+                <div class="status-indicator" id="statusIndicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Verificando...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar Overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <!-- Filter Section -->
+            <section class="filter-section">
+                <div class="filter-header">
+                    <svg class="filter-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <label for="fuenteFilter">Filtrar por fuente</label>
+                </div>
+                <select id="fuenteFilter" class="filter-select">
+                    <option value="">Todas las fuentes</option>
+                    <option value="CIO_2023">CIO 2023</option>
+                    <option value="ICCU_2025">ICCU 2025</option>
+                </select>
+            </section>
+
+            <!-- Recent Queries -->
+            <section class="recent-queries">
+                <h2 class="section-title">Consultas recientes</h2>
+                <div class="query-list">
+                    <button class="query-item" data-query="¿Cuál es el precio del concreto 3000 PSI?">
+                        <svg class="query-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="12" r="10" stroke-width="2"/>
+                            <path d="M12 16v-4M12 8h.01" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>¿Cuál es el precio del concreto 3000 PSI?</span>
+                    </button>
+
+                    <button class="query-item" data-query="Precio de excavación manual">
+                        <svg class="query-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M9 18l6-6-6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Precio de excavación manual</span>
+                    </button>
+
+                    <button class="query-item" data-query="¿Cuánto cuesta el acero de refuerzo?">
+                        <svg class="query-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M9 18l6-6-6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>¿Cuánto cuesta el acero de refuerzo?</span>
+                    </button>
+                </div>
+            </section>
+        </aside>
+
+        <!-- Chat View -->
+        <div class="chat-view" id="chatView">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-avatar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="3" y="11" width="18" height="10" rx="2" stroke-width="2"/>
+                            <circle cx="8" cy="15" r="1" fill="currentColor"/>
+                            <circle cx="16" cy="15" r="1" fill="currentColor"/>
+                            <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="message-content">
+                        <p>¡Hola! Soy tu asistente de construcción. Pregúntame sobre precios de materiales, APUs y presupuestos.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-container">
+                <div class="chat-input-wrapper">
+                    <input
+                        type="text"
+                        id="chatInput"
+                        class="chat-input"
+                        placeholder="Escribe tu consulta..."
+                        autocomplete="off"
+                    >
+                    <button class="send-button" id="sendButton">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

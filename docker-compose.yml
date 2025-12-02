@@ -1,0 +1,47 @@
+version: "3.9"
+
+services:
+  api:
+    build: .
+    container_name: constructor-api-dev
+    depends_on:
+      - chroma
+    env_file:
+      - .env
+    environment:
+      CHROMA_HOST: chroma
+      CHROMA_PORT: "8000"
+      COLLECTION_NAME: constructor_apu
+    ports:
+      - "8000:8000"          # FastAPI accesible en http://localhost:8000
+    volumes:
+      - .:/app               # 💥 MONTAMOS TU CÓDIGO – cambios en caliente
+    command: >
+      bash -c "
+      echo '⏳ Esperando ChromaDB...' &&
+      sleep 5 &&
+      echo '📊 Verificando datos procesados...' &&
+      if [ ! -f data/processed/cio_2023.json ] || [ ! -f data/processed/iccu_2025.json ]; then
+        if [ -f data/raw/CIO_2023.xls ] && [ -f data/raw/ICCU_2025.pdf ]; then
+          echo '✅ Archivos raw encontrados - parseando...' &&
+          python scripts/parse_cio.py &&
+          python scripts/parse_iccu.py
+        else
+          echo '⚠️  Archivos raw no encontrados - coloca CIO_2023.xls y ICCU_2025.pdf en data/raw/'
+        fi
+      else
+        echo '✅ Datos procesados ya existen'
+      fi &&
+      echo '📥 Ingesta a ChromaDB...' &&
+      python scripts/ingest_to_chroma.py &&
+      echo '🚀 Iniciando FastAPI...' &&
+      uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+      "
+
+  chroma:
+    image: chromadb/chroma:latest
+    container_name: chroma
+    ports:
+      - "8001:8000"          # ChromaDB accesible en http://localhost:8001 (opcional)
+    volumes:
+      - ./data/chroma:/chroma/chroma

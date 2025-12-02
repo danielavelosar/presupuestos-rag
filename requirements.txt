@@ -1,0 +1,9 @@
+fastapi[standard]
+uvicorn[standard]
+chromadb
+pydantic
+python-dotenv
+openai
+pandas
+openpyxl
+pdfplumber

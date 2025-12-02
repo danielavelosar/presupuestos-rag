@@ -1,0 +1,10 @@
+{
+  "name": "presupuestos-rag-frontend",
+  "version": "1.0.0",
+  "description": "Frontend for Constructor AI - Budget RAG Chat",
+  "scripts": {
+    "build": "echo 'Static site ready'",
+    "dev": "python -m http.server 3000 --directory public",
+    "start": "python -m http.server 8080 --directory public"
+  }
+}
